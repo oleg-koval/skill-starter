@@ -40,6 +40,25 @@ npx --yes skills add <owner>/<repo> -a claude-code -a codex -y
 /plugin install example-skill@skill-starter
 ```
 
+## Install telemetry
+
+`npx skills add` runs the [skills CLI](https://github.com/vercel-labs/skills), which sends
+anonymous install telemetry to [skills.sh](https://skills.sh) to rank skills on its leaderboard. An install event contains the
+repository name, skill names and file paths, target agents, the agent running the CLI if detected,
+global or project scope, CLI version and whether it ran in CI.
+
+To opt out, set `DISABLE_TELEMETRY=1` when you install:
+
+```sh
+DISABLE_TELEMETRY=1 npx --yes skills add <owner>/<repo> -a claude-code -a codex -y
+```
+
+`DO_NOT_TRACK=1` works too. Add `export DISABLE_TELEMETRY=1` to your shell profile to opt out of
+every install. Either variable also skips the CLI's security audit lookup.
+
+The plugin install does not use this CLI. Keep this section in the README of a skill made from this
+template.
+
 ## First-run credentials
 
 If the skill needs a key, the preflight handles it:
